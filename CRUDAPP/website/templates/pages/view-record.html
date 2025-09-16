@@ -1,0 +1,31 @@
+{% extends 'website/base.html' %}
+
+{% block content %}
+
+    <div class="card">
+        <strong>
+            <br>
+            {{record.last_name|upper}}
+            {{record.first_name}}
+        </strong>
+        <hr>
+
+        <div class="card-body">
+            <p> <strong> ID: </strong> {{record.ID}} </p>
+            <P> <strong> Email: </strong> {{record.email}} </P>
+            <P> <strong> Phone Number: </strong> {{record.phone}} </P>
+            <p> <strong> Address: </strong> {{record.address}} </p>
+            <p> <strong> City: </strong> {{record.city}} </p>
+            <p> <strong> Creation Date: </strong> {{record.creation_date}} </p>
+        </div>
+    </div>
+
+    <br>
+    <a href="{% url 'dashboard' %}" class="btn btn-primary"> Rerurn to Dashboard </a>
+    &nbsp;
+    <a href="{% url 'update-record' record.id %}" class="btn btn-warning"> Update Record </a>
+    &nbsp;
+    <a href="{% url 'delete-record' record.id %}" class="btn btn-danger"> Delete Record </a>
+
+{% endblock %}
+

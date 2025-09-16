@@ -6,6 +6,8 @@ def home(request):
 def login(request):
     return render(request, 'pages/login.html')
 
+path('update-record', veiws.update_record, name="update-record"),
+
 #REGISTER A USER
 def register(request):
     #MAKE A FORM FROM FORMS.PY
@@ -20,3 +22,13 @@ def register(request):
     #PRINT(CONTEXT)
 
     return render(request, 'website/register.html')
+
+
+# Dashboard - 
+@login_required(login_url='login')
+def dashboard(request):
+
+    my_records = Record.objects.all()
+    context = {'records': my_records}
+
+    return render(request, 'pages/dashboard.html', context=context)

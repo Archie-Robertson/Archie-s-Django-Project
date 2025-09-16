@@ -1,0 +1,23 @@
+{% extends 'website/base.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+        <br>
+        <div class="container bg-dark p5 form-layout">
+            <h3> Create New Record </h3>
+
+            <h6> Please fill in the form below </h6>
+
+            <hr>
+            <br>
+            <form method="POST" autocomplete="off">
+                {% csrf_token %}
+                {{create_form|crispy}}
+                <button type="submit" class="btn btn-primary w-100 btn-block p-2"> Create Record </button>
+            </form>
+
+        </div>
+        
+{% endblock %}
